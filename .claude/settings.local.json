@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(dotnet tool install --global dotnet-ef 2>&1)",
+      "PowerShell([System.Text.Encoding]::UTF8.GetString\\([System.Convert]::FromBase64String\\(\"YXNzdXJpbmctaGVybWl0LTg1LmNsZXJrLmFjY291bnRzLmRldiQ=\"\\)\\))",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\source\\\\offshore\\\\Offshore.Api\\\\Controllers\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"d:\\\\source\\\\offshore\\\\Offshore.Api\\\\DTOs\")",
+      "PowerShell(Set-Location \"d:\\\\source\\\\offshore\\\\Offshore.Api\"; dotnet build --nologo 2>&1 | Where-Object { $_ -match \"error|warning\" })",
+      "PowerShell(Start-Process -FilePath \"dotnet\" -ArgumentList \"run --no-build --launch-profile http\" -WorkingDirectory \"d:\\\\source\\\\offshore\\\\Offshore.Api\" -NoNewWindow)",
+      "PowerShell(netstat -ano)",
+      "PowerShell(Set-Location \"d:\\\\source\\\\offshore\\\\Offshore.Api\"; dotnet build 2>&1 | Where-Object { $_ -match \"Error\\\\b\" } | Select-Object -First 10)",
+      "Bash(dotnet build *)",
+      "Bash(npx tsc *)",
+      "Bash(dotnet run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5000/api/v1/conditions/1/multiday)",
+      "Bash(curl -s http://localhost:5000/api/v1/conditions/1)",
+      "Bash(curl -s http://localhost:5000/api/v1/spots)",
+      "Bash(curl -s http://localhost:5000/api/v1/conditions/2/multiday)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5000/api/v1/spots)",
+      "PowerShell(dotnet build \"d:\\\\source\\\\offshore\\\\Offshore.Api\\\\Offshore.Api.csproj\" -c Debug --nologo -v q 2>&1)"
+    ]
+  }
+}
